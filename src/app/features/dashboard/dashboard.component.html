@@ -1,0 +1,45 @@
+<div class="fade-in">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <app-kpi-card
+      title="Total Tickets"
+      [value]="kpis.total"
+      subtitle="+12% vs periodo anterior"
+      icon="ph-ticket"
+      theme="primary"
+      [showTrend]="true">
+    </app-kpi-card>
+
+    <app-kpi-card
+      title="Tickets Atendidos"
+      [value]="kpis.atendidos"
+      [subtitle]="kpis.tasa_resolucion + '% tasa de resolución'"
+      icon="ph-check-circle"
+      theme="success">
+    </app-kpi-card>
+
+    <app-kpi-card
+      title="Tickets Pendientes"
+      [value]="kpis.pendientes"
+      subtitle="Requieren atención"
+      icon="ph-hourglass-high"
+      theme="warning">
+    </app-kpi-card>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+      <h3 class="text-base font-semibold text-slate-800 mb-4">Incidentes por Aplicativo</h3>
+      <div class="h-64 relative"><canvas id="chartApp"></canvas></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+        <h3 class="text-base font-semibold text-slate-800 mb-4 text-center">Por Categoría</h3>
+        <div class="h-48 relative flex justify-center"><canvas id="chartCategory"></canvas></div>
+      </div>
+      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+        <h3 class="text-base font-semibold text-slate-800 mb-4 text-center">Por Sede</h3>
+        <div class="h-48 relative flex justify-center"><canvas id="chartLocation"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>

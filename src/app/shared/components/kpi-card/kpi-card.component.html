@@ -1,0 +1,15 @@
+<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex items-center hover:shadow-md transition-shadow">
+  <div class="p-4 {{ iconBg }} rounded-lg mr-4">
+    <i class="ph {{ icon }} text-3xl"></i>
+  </div>
+  <div class="flex-1 min-w-0">
+    <p class="text-sm font-medium text-slate-500 uppercase tracking-wider">{{ title }}</p>
+    <p class="text-3xl font-bold text-slate-800 mt-1">{{ formattedValue() }}</p>
+    @if (subtitle) {
+      <p class="text-xs mt-1 font-medium {{ subtitleColor }}">
+        @if (showTrend) { <i class="ph ph-trend-up"></i> }
+        {{ subtitle }}
+      </p>
+    }
+  </div>
+</div>
