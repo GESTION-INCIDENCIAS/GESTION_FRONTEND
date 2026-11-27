@@ -1,0 +1,113 @@
+<div class="p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">Usuarios</h1>
+    <button (click)="abrirCrear()"
+      class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+      + Nuevo usuario
+    </button>
+  </div>
+
+  <!-- filtros -->
+  <div class="flex gap-3 mb-4">
+    <input [(ngModel)]="search" (ngModelChange)="buscar()"
+      placeholder="Buscar por nombre o email..."
+      class="border rounded-lg px-3 py-2 flex-1" />
+
+    <select [(ngModel)]="rolFiltro" (ngModelChange)="buscar()"
+      class="border rounded-lg px-3 py-2">
+      <option value="">Todos los roles</option>
+      <option value="admin">Admin</option>
+      <option value="analista">Analista</option>
+      <option value="viewer">Viewer</option>
+    </select>
+  </div>
+
+  <!-- tabla -->
+  <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="text-left px-4 py-3">ID</th>
+          <th class="text-left px-4 py-3">Nombre</th>
+          <th class="text-left px-4 py-3">Email</th>
+          <th class="text-left px-4 py-3">Rol</th>
+          <th class="text-left px-4 py-3">Estado</th>
+          <th class="text-right px-4 py-3">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of usuarios()" class="border-t hover:bg-slate-50">
+          <td class="px-4 py-3">{{ u.id }}</td>
+          <td class="px-4 py-3 font-medium">{{ u.nombre }}</td>
+          <td class="px-4 py-3 text-slate-600">{{ u.email }}</td>
+          <td class="px-4 py-3">
+            <span class="px-2 py-1 rounded text-xs font-medium"
+              [ngClass]="{
+                'bg-purple-100 text-purple-700': u.rol==='admin',
+                'bg-blue-100 text-blue-700': u.rol==='analista',
+                'bg-gray-100 text-gray-700': u.rol==='viewer'
+              }">{{ u.rol }}</span>
+          </td>
+          <td class="px-4 py-3">
+            <span *ngIf="u.activo" class="text-green-600">● Activo</span>
+            <span *ngIf="!u.activo" class="text-red-600">● Inactivo</span>
+          </td>
+          <td class="px-4 py-3 text-right space-x-2">
+            <button (click)="abrirEditar(u)" class="text-blue-600 hover:underline">Editar</button>
+            <button *ngIf="u.activo" (click)="eliminar(u)" class="text-red-600 hover:underline">Desactivar</button>
+            <button *ngIf="!u.activo" (click)="activar(u)" class="text-green-600 hover:underline">Activar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- paginación -->
+  <div class="flex justify-between items-center mt-4 text-sm">
+    <span class="text-slate-500">
+      Mostrando {{ usuarios().length }} de {{ total() }} usuarios
+    </span>
+    <div class="flex gap-2">
+      <button (click)="cambiarPagina(page()-1)"
+        [disabled]="page()===1"
+        class="px-3 py-1 border rounded disabled:opacity-40">← Anterior</button>
+      <span class="px-3 py-1">Página {{ page() }}</span>
+      <button (click)="cambiarPagina(page()+1)"
+        [disabled]="page()*limit >= total()"
+        class="px-3 py-1 border rounded disabled:opacity-40">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- modal -->
+  <div *ngIf="mostrarForm" class="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl p-6 w-full max-w-md">
+      <h2 class="text-lg font-bold mb-4">{{ editando ? 'Editar' : 'Nuevo' }} usuario</h2>
+
+      <div class="space-y-3">
+        <input [(ngModel)]="form.nombre" placeholder="Nombre completo"
+          class="w-full border rounded-lg px-3 py-2" />
+        <input [(ngModel)]="form.email" placeholder="Email"
+          class="w-full border rounded-lg px-3 py-2" />
+        <input [(ngModel)]="form.password" type="password"
+          [placeholder]="editando ? 'Nueva contraseña (opcional)' : 'Contraseña'"
+          class="w-full border rounded-lg px-3 py-2" />
+        <select [(ngModel)]="form.rol" class="w-full border rounded-lg px-3 py-2">
+          <option value="admin">Admin</option>
+          <option value="analista">Analista</option>
+          <option value="viewer">Viewer</option>
+        </select>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" [(ngModel)]="form.activo" [ngModelOptions]="{standalone:true}" />
+          Activo
+        </label>
+      </div>
+
+      <div class="flex justify-end gap-2 mt-6">
+        <button (click)="cerrar()" class="px-4 py-2 border rounded-lg">Cancelar</button>
+        <button (click)="guardar()" class="px-4 py-2 bg-blue-600 text-white rounded-lg">
+          Guardar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
