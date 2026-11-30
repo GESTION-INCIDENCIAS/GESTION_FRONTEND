@@ -26,7 +26,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
     private kpi: KpiService,
-    private cdr: ChangeDetectorRef,   // 👈 INYECTADO
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -43,7 +43,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     forkJoin({
       resumen: this.kpi.resumen(dias).pipe(
         catchError((err) => {
-          console.error('❌ /kpi/resumen falló:', err.status);
+          console.error('/kpi/resumen fallo:', err.status);
           return of({ total: 0, atendidos: 0, pendientes: 0, tasa_resolucion: '0' });
         })
       ),
@@ -61,18 +61,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
       ),
     }).subscribe({
       next: ({ resumen, apps, cats, sedes, evo }) => {
-        console.log('✅ DATOS RECIBIDOS:', resumen);
+        console.log('DATOS RECIBIDOS:', resumen);
 
-        // 👇 NUEVA REFERENCIA (para que OnPush lo detecte)
         this.kpis = { ...resumen };
 
-        // 👇 FORZAR detección de cambios
         this.cdr.detectChanges();
 
         setTimeout(() => this.renderCharts(apps, cats, sedes), 50);
       },
       error: (err) => {
-        console.error('❌ forkJoin falló:', err);
+        console.error('forkJoin fallo:', err);
         this.errorMsg = 'Error cargando el dashboard';
         this.cdr.detectChanges();
       },

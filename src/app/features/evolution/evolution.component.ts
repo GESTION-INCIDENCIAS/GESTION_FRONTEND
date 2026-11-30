@@ -37,21 +37,21 @@ export class EvolutionComponent implements OnInit, OnDestroy {
   load() {
     this.svc.evolucion().pipe(
       catchError((err) => {
-        console.error('❌ /sla/evolucion falló:', err.status, err.message);
-        this.errorMsg = 'Error cargando la evolución';
+        console.error('/sla/evolucion fallo:', err.status, err.message);
+        this.errorMsg = 'Error cargando la evolucion';
         this.cdr.detectChanges();
         return of(null);
       })
     ).subscribe((data) => {
       if (!data) return;
 
-      console.log('✅ EVOLUCION RECIBIDA:', data);
+      console.log('EVOLUCION RECIBIDA:', data);
 
       // Esperar a que el canvas exista en el DOM
       setTimeout(() => {
         const canvas = document.getElementById('chartTrend') as HTMLCanvasElement | null;
         if (!canvas) {
-          console.error('❌ canvas #chartTrend no existe en el DOM');
+          console.error('canvas #chartTrend no existe en el DOM');
           return;
         }
 

@@ -14,4 +14,4 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   }
 
   return next(req);
-};   // ✅ CIERRE CORRECTO
+};  

@@ -22,7 +22,7 @@ export class SlaComponent implements OnInit, OnDestroy {
 
   constructor(
     private svc: SlaService,
-    private cdr: ChangeDetectorRef,   // 👈 INYECTADO
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -39,29 +39,28 @@ export class SlaComponent implements OnInit, OnDestroy {
     forkJoin({
       sla: this.svc.resumen(30).pipe(
         catchError((err) => {
-          console.error('❌ /sla/resumen falló:', err.status);
+          console.error('/sla/resumen fallo:', err.status);
           return of({ en_plazo: 0, vencidos: 0, total: 0, porcentaje: '0' });
         })
       ),
       tiempos: this.svc.tiempos().pipe(
         catchError((err) => {
-          console.error('❌ /sla/tiempos falló:', err.status);
+          console.error('/sla/tiempos fallo:', err.status);
           return of([]);
         })
       ),
     }).subscribe({
       next: ({ sla, tiempos }) => {
-        console.log('✅ SLA RECIBIDO:', sla);
-        console.log('✅ TIEMPOS RECIBIDOS:', tiempos);
+        console.log('SLA RECIBIDO:', sla);
+        console.log('TIEMPOS RECIBIDOS:', tiempos);
 
-        // 👇 NUEVA REFERENCIA + forzar cambio
         this.sla = { ...sla };
         this.cdr.detectChanges();
 
         setTimeout(() => this.renderCharts(tiempos), 50);
       },
       error: (err) => {
-        console.error('❌ forkJoin SLA falló:', err);
+        console.error('forkJoin SLA fallo:', err);
         this.errorMsg = 'Error cargando SLA';
         this.cdr.detectChanges();
       },
