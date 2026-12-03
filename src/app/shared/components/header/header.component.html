@@ -3,17 +3,22 @@
 
   <div class="flex items-center gap-4">
     <div class="flex items-center bg-slate-50 border border-slate-200 rounded-lg p-1">
-      <label class="text-xs font-medium text-slate-500 mr-2 ml-2 uppercase tracking-wider">Periodo:</label>
-      <select [(ngModel)]="period"
-              class="bg-transparent text-sm font-medium text-slate-700 focus:outline-none py-1 pr-4 cursor-pointer">
+      <label class="text-xs font-medium text-slate-500 mr-2 ml-2 uppercase tracking-wider">
+        Periodo:
+      </label>
+      <select
+        [(ngModel)]="period"
+        class="bg-transparent text-sm font-medium text-slate-700 focus:outline-none py-1 pr-4 cursor-pointer">
         <option value="30">Últimos 30 días</option>
         <option value="90">Últimos 3 meses</option>
         <option value="365">Año en curso</option>
       </select>
     </div>
-    <button (click)="emitApply()"
-            class="bg-corporate-800 hover:bg-corporate-900 text-white p-2 rounded-lg transition-colors shadow-sm"
-            title="Aplicar filtros">
+
+    <button
+      (click)="emitApply()"
+      class="bg-corporate-800 hover:bg-corporate-900 text-white p-2 rounded-lg transition-colors shadow-sm"
+      title="Aplicar filtros">
       <i class="ph ph-funnel text-lg"></i>
     </button>
   </div>

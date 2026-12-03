@@ -12,8 +12,8 @@ import { AuthService } from '../../core/services/auth.service';
   styleUrl: './login.component.scss',
 })
 export class LoginComponent {
-  email = 'admin@empresa.com';
-  password = 'admin123';
+  email = '';
+  password = '';
   loading = false;
   error = '';
   showPassword = false;

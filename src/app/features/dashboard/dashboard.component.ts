@@ -21,6 +21,7 @@ Chart.defaults.scale.grid.color = '#f1f5f9';
 export class DashboardComponent implements OnInit, OnDestroy {
   kpis = { total: 0, atendidos: 0, pendientes: 0, tasa_resolucion: '0' };
   errorMsg = '';
+  loading = true;   // 👈 NUEVO
 
   private charts: { app?: Chart; cat?: Chart; loc?: Chart; evo?: Chart } = {};
 
@@ -39,11 +40,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   load(dias: number) {
     this.errorMsg = '';
+    this.loading = true;
 
     forkJoin({
       resumen: this.kpi.resumen(dias).pipe(
         catchError((err) => {
           console.error('/kpi/resumen fallo:', err.status);
+          this.errorMsg = 'No se pudo conectar con el servidor';
           return of({ total: 0, atendidos: 0, pendientes: 0, tasa_resolucion: '0' });
         })
       ),
@@ -62,9 +65,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }).subscribe({
       next: ({ resumen, apps, cats, sedes, evo }) => {
         console.log('DATOS RECIBIDOS:', resumen);
-
         this.kpis = { ...resumen };
-
+        this.loading = false;
         this.cdr.detectChanges();
 
         setTimeout(() => this.renderCharts(apps, cats, sedes), 50);
@@ -72,6 +74,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       error: (err) => {
         console.error('forkJoin fallo:', err);
         this.errorMsg = 'Error cargando el dashboard';
+        this.loading = false;
         this.cdr.detectChanges();
       },
     });
@@ -92,15 +95,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.charts.app = new Chart('chartApp', {
       type: 'bar',
       data: {
-        labels: apps.map((a) => a.label),
-        datasets: [
-          {
-            label: 'Incidentes',
-            data: apps.map((a) => a.value),
-            backgroundColor: '#3b82f6',
-            borderRadius: 4,
-          },
-        ],
+        labels: apps.map((a: any) => a.label),
+        datasets: [{
+          label: 'Incidentes',
+          data: apps.map((a: any) => a.value),
+          backgroundColor: '#3b82f6',
+          borderRadius: 4,
+        }],
       },
       options: {
         responsive: true,
@@ -117,14 +118,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.charts.cat = new Chart('chartCategory', {
       type: 'doughnut',
       data: {
-        labels: cats.map((c) => c.label),
-        datasets: [
-          {
-            data: cats.map((c) => c.value),
-            backgroundColor: cats.map((c) => c.color || '#3b82f6'),
-            borderWidth: 0,
-          },
-        ],
+        labels: cats.map((c: any) => c.label),
+        datasets: [{
+          data: cats.map((c: any) => c.value),
+          backgroundColor: cats.map((c: any) => c.color || '#3b82f6'),
+          borderWidth: 0,
+        }],
       },
       options: {
         responsive: true,
@@ -143,18 +142,16 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.charts.loc = new Chart('chartLocation', {
       type: 'pie',
       data: {
-        labels: sedes.map((s) => s.label),
-        datasets: [
-          {
-            data: sedes.map((s) => s.value),
-            backgroundColor: [
-              '#0f172a', '#2563eb', '#60a5fa', '#e2e8f0',
-              '#93c5fd', '#1e40af',
-            ],
-            borderWidth: 1,
-            borderColor: '#fff',
-          },
-        ],
+        labels: sedes.map((s: any) => s.label),
+        datasets: [{
+          data: sedes.map((s: any) => s.value),
+          backgroundColor: [
+            '#0f172a', '#2563eb', '#60a5fa', '#e2e8f0',
+            '#93c5fd', '#1e40af',
+          ],
+          borderWidth: 1,
+          borderColor: '#fff',
+        }],
       },
       options: {
         responsive: true,

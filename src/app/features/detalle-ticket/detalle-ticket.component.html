@@ -1,0 +1,73 @@
+<div class="wrap" *ngIf="ticket; else loading">
+  <a routerLink="/tickets" class="back">← Volver a la bandeja</a>
+
+  <header class="head">
+    <div>
+      <h2>{{ ticket.codigo }}</h2>
+      <p class="sub">{{ ticket.titulo }}</p>
+    </div>
+    <span class="badge" [ngClass]="'e-' + ticket.estado.replace(' ', '')">
+      {{ ticket.estado }}
+    </span>
+  </header>
+
+  <div class="grid">
+    <div><b>Aplicativo:</b> {{ ticket.aplicativo }}</div>
+    <div><b>Categoría:</b> {{ ticket.categoria }}</div>
+    <div><b>Sede:</b> {{ ticket.sede }}</div>
+    <div>
+      <b>Prioridad:</b>
+      <span class="badge" [ngClass]="'p-' + ticket.prioridad">{{ ticket.prioridad }}</span>
+    </div>
+    <div><b>SLA:</b> {{ ticket.sla_horas }}h</div>
+    <div><b>Creado por:</b> {{ ticket.creador }}</div>
+    <div><b>Solicitante:</b> {{ ticket.solicitante }}</div>
+    <div><b>Analista:</b> {{ ticket.analista_nombre || 'Sin asignar' }}</div>
+    <div><b>Fecha apertura:</b> {{ ticket.fecha_apertura | date:'medium' }}</div>
+    <div>
+      <b>Fecha cierre:</b>
+      {{ ticket.fecha_cierre ? (ticket.fecha_cierre | date:'medium') : '—' }}
+    </div>
+  </div>
+
+  <!-- Acciones solo para admin/analista -->
+  <div class="acciones" *ngIf="auth.puedeAtenderTickets()">
+    <label>
+      Cambiar estado
+      <select [(ngModel)]="nuevoEstado">
+        <option value="">— Selecciona —</option>
+        <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
+      </select>
+    </label>
+
+    <label>
+      Asignar analista
+      <select [(ngModel)]="nuevoAnalista">
+        <option [ngValue]="null">— Sin asignar —</option>
+        <option *ngFor="let a of analistas" [ngValue]="a.id">
+          {{ a.nombre }} (Nivel {{ a.nivel }})
+        </option>
+      </select>
+    </label>
+
+    <button (click)="guardarCambios()" [disabled]="guardando">
+      {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+    </button>
+  </div>
+
+  <p class="ok" *ngIf="okMsg"> {{ okMsg }}</p>
+
+  <h3>Historial</h3>
+  <ul class="historial">
+    <li *ngFor="let h of historial">
+      <span class="accion">{{ h.accion }}</span>
+      <span class="usuario">{{ h.usuario }}</span>
+      <span class="fecha">{{ h.created_at | date:'short' }}</span>
+      <p *ngIf="h.comentario" class="comentario">{{ h.comentario }}</p>
+    </li>
+  </ul>
+</div>
+
+<ng-template #loading>
+  <p>Cargando...</p>
+</ng-template>

@@ -12,15 +12,16 @@ import { AuthService } from '../../../core/services/auth.service';
 })
 export class SidebarComponent {
   modules = [
-    { path: '/dashboard',  label: 'Indicadores Generales', icon: 'ph-chart-pie-slice', roles: ['admin','analista','viewer'] },
-    { path: '/sla',        label: 'Monitoreo SLA y Tiempos', icon: 'ph-clock',       roles: ['admin','analista','viewer'] },
-    { path: '/evolution',  label: 'Evolución Mensual',       icon: 'ph-trend-up',   roles: ['admin','analista','viewer'] },
-    { path: '/usuarios',   label: 'Usuarios',                icon: 'ph-users',      roles: ['admin'] },   // ⬅️ NUEVO
+    { path: '/dashboard',   label: 'Indicadores Generales', icon: 'ph-chart-pie-slice', roles: ['admin','analista','viewer'] },
+    { path: '/tickets',     label: 'Bandeja de Tickets',    icon: 'ph-ticket',          roles: ['admin','analista','viewer'] },
+    { path: '/tickets/nuevo', label: 'Nuevo Ticket',        icon: 'ph-plus-circle',     roles: ['admin','analista','viewer'] },
+    { path: '/sla',         label: 'Monitoreo SLA',         icon: 'ph-clock',           roles: ['admin','analista'] },
+    { path: '/evolution',   label: 'Evolución Mensual',     icon: 'ph-trend-up',        roles: ['admin','analista'] },
+    { path: '/usuarios',    label: 'Usuarios',              icon: 'ph-users',           roles: ['admin'] },
   ];
 
   constructor(public auth: AuthService) {}
 
-  // Filtra módulos según el rol del usuario logueado
   get modulosVisibles() {
     const rol = this.auth.currentUser()?.rol || 'viewer';
     return this.modules.filter(m => m.roles.includes(rol));
