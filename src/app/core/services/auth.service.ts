@@ -3,14 +3,14 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { LoginResponse, User } from '../models/user.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private base = 'http://localhost:3000/api/auth';
+  private base = `${environment.apiUrl}/auth`;   // <-- CAMBIO AQUÍ
   private TOKEN_KEY = 'gi_token';
   private USER_KEY = 'gi_user';
 
-  // sessionStorage = cada pestaña tiene su propia sesión
   private storage = sessionStorage;
 
   currentUser = signal<User | null>(this.loadUser());
