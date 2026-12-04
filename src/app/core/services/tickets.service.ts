@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { environment } from '../../../environments/environment';  
 
 export interface CrearTicketDTO {
   titulo: string;
@@ -20,7 +21,7 @@ export interface Catalogos {
 
 @Injectable({ providedIn: 'root' })
 export class TicketsService {
-  private base = 'http://localhost:3000/api/tickets';
+  private base = `${environment.apiUrl}/tickets`;   // 👈 CAMBIO
   constructor(private http: HttpClient) {}
 
   catalogos() {

@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
+import { environment } from '../../../environments/environment'; 
 
 export interface Usuario {
   id?: number;
@@ -12,7 +13,7 @@ export interface Usuario {
 
 @Injectable({ providedIn: 'root' })
 export class UsuariosService {
-  private base = 'http://localhost:3000/api/usuarios';
+  private base = `${environment.apiUrl}/usuarios`;   // 👈 CAMBIO
   constructor(private http: HttpClient) {}
 
   listar(params: { page?: number; limit?: number; rol?: string; search?: string; activo?: number } = {}) {

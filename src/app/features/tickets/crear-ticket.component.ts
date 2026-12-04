@@ -6,6 +6,7 @@ import {
 import { Router } from '@angular/router';
 import { TicketsService, Catalogos } from '../../core/services/tickets.service';
 import { AuthService } from '../../core/services/auth.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-crear-ticket',
@@ -63,7 +64,6 @@ import { AuthService } from '../../core/services/auth.service';
           </label>
         </div>
 
-        <!-- Solo admin/analista puede elegir solicitante -->
         <label *ngIf="auth.puedeAtenderTickets()">
           Solicitante (usuario final)
           <select formControlName="solicitante_id">
@@ -90,8 +90,8 @@ import { AuthService } from '../../core/services/auth.service';
           </button>
         </div>
 
-        <p class="ok" *ngIf="mensaje">✅ {{ mensaje }}</p>
-        <p class="err" *ngIf="error">❌ {{ error }}</p>
+        <p class="ok" *ngIf="mensaje"> {{ mensaje }}</p>
+        <p class="err" *ngIf="error">{{ error }}</p>
       </form>
     </div>
   `,
@@ -145,7 +145,7 @@ export class CrearTicketComponent implements OnInit {
 
     // Solo admin/analista carga la lista de usuarios
     if (this.auth.puedeAtenderTickets()) {
-      fetch('http://localhost:3000/api/usuarios', {
+      fetch(`${environment.apiUrl}/usuarios`, {
         headers: { Authorization: `Bearer ${this.auth.getToken()}` },
       })
         .then(r => r.json())
