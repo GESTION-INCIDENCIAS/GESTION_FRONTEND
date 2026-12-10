@@ -2,7 +2,7 @@
   "name": "gestion-frontend",
   "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": "./dist/gestion-incidencias/browser",
+    "directory": "./dist/GESTION-INCIDENCIAS",
     "not_found_handling": "single-page-application"
   }
 }
