@@ -1,42 +1,49 @@
-<aside>
-  <div>
-    <h1 class="brand-title">Gestión de Incidentes</h1>
-    <p class="brand-subtitle">Dashboard Optimizado 2026</p>
+<aside class="sidebar">
+
+  <!-- Marca -->
+  <div class="sidebar__brand">
+    <h1 class="sidebar__brand-title">Gestión de Incidentes</h1>
+    <p class="sidebar__brand-subtitle">Dashboard Optimizado 2026</p>
   </div>
 
-  <nav>
-    <p style="padding: 0 0.5rem; font-size: 0.75rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-      Módulos
-    </p>
-    @for (m of modulosVisibles; track m.path) {     <!-- ⬅️ CAMBIO -->
-      <a [routerLink]="m.path"
-         routerLinkActive="active"
-         [routerLinkActiveOptions]="{ exact: true }"
-         class="nav-link">
-        <i class="ph {{ m.icon }}"></i>
+  <!-- Navegación -->
+  <nav class="sidebar__nav" aria-label="Módulos">
+    <p class="sidebar__section-title">Módulos</p>
+
+    @for (m of modulosVisibles; track m.path) {
+      <a
+        [routerLink]="m.path"
+        routerLinkActive="sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="sidebar__link"
+        (click)="onNavigate()">
         {{ m.label }}
       </a>
     }
   </nav>
 
-  <div class="user-section">
-    <div style="display: flex; align-items: center; gap: 0.75rem;">
-      <div style="width: 2rem; height: 2rem; border-radius: 50%; background-color: #334155; display: flex; align-items: center; justify-content: center; font-size: 0.875rem; font-weight: 700; text-transform: uppercase; color: white;">
-        {{ auth.currentUser()?.nombre?.substring(0, 2) || 'AD' }}
-      </div>
-      <div style="flex: 1; font-size: 0.875rem; color: white;">
-        <p style="font-weight: 500; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-          {{ auth.currentUser()?.nombre || 'Admin User' }}
-        </p>
-        <p style="font-size: 0.75rem; color: #94a3b8; margin: 0; text-transform: capitalize;">
-          {{ auth.currentUser()?.rol || 'admin' }}
-        </p>
-      </div>
-      <button (click)="logout()"
-              style="padding: 0.375rem; background: transparent; border: none; color: #94a3b8; cursor: pointer; border-radius: 0.5rem;"
-              title="Cerrar sesión">
-        <i class="ph ph-sign-out" style="font-size: 1.125rem;"></i>
-      </button>
+  <!-- Usuario -->
+  <div class="sidebar__user">
+    <div class="sidebar__avatar">
+      {{ inicialesUsuario }}
     </div>
+    <div class="sidebar__user-info">
+      <p class="sidebar__user-name">{{ nombreUsuario }}</p>
+      <p class="sidebar__user-role">{{ rolUsuario }}</p>
+    </div>
+    <button
+      type="button"
+      class="sidebar__logout"
+      (click)="logout()"
+      title="Cerrar sesión"
+      aria-label="Cerrar sesión">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+           fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+        <polyline points="16 17 21 12 16 7" />
+        <line x1="21" y1="12" x2="9" y2="12" />
+      </svg>
+    </button>
   </div>
 </aside>

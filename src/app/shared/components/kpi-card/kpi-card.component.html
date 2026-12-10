@@ -1,15 +1,69 @@
-<div class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 flex items-center hover:shadow-md transition-shadow">
-  <div class="p-4 {{ iconBg }} rounded-lg mr-4">
-    <i class="ph {{ icon }} text-3xl"></i>
+<div class="kpi-card" [ngClass]="themeClass">
+
+  <div class="kpi-card__icon" aria-hidden="true">
+    <svg
+      *ngIf="theme === 'primary'"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <polyline points="9 22 9 12 15 12 15 22" />
+    </svg>
+
+    <svg
+      *ngIf="theme === 'success'"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+      <polyline points="22 4 12 14.01 9 11.01" />
+    </svg>
+
+    <svg
+      *ngIf="theme === 'warning'"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+
+    <svg
+      *ngIf="theme === 'danger'"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+      <line x1="12" y1="9" x2="12" y2="13" />
+      <line x1="12" y1="17" x2="12.01" y2="17" />
+    </svg>
   </div>
-  <div class="flex-1 min-w-0">
-    <p class="text-sm font-medium text-slate-500 uppercase tracking-wider">{{ title }}</p>
-    <p class="text-3xl font-bold text-slate-800 mt-1">{{ formattedValue() }}</p>
+
+  <div class="kpi-card__body">
+    <p class="kpi-card__title">{{ title }}</p>
+    <p class="kpi-card__value">{{ formattedValue() }}</p>
+
     @if (subtitle) {
-      <p class="text-xs mt-1 font-medium {{ subtitleColor }}">
-        @if (showTrend) { <i class="ph ph-trend-up"></i> }
+      <p class="kpi-card__subtitle">
+        @if (showTrend) {
+          <svg
+            class="kpi-card__trend-icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"
+            aria-hidden="true">
+            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+            <polyline points="17 6 23 6 23 12" />
+          </svg>
+        }
         {{ subtitle }}
       </p>
     }
   </div>
+
 </div>

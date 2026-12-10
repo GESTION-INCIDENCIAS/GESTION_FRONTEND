@@ -1,23 +1,31 @@
 <div class="wrap" *ngIf="ticket; else loading">
-  <a routerLink="/tickets" class="back">← Volver a la bandeja</a>
+
+  <a routerLink="/tickets" class="back">Volver a la bandeja</a>
+
+  <!-- Error -->
+  <div *ngIf="errorMsg" class="alert alert--error" role="alert">
+    {{ errorMsg }}
+  </div>
 
   <header class="head">
-    <div>
-      <h2>{{ ticket.codigo }}</h2>
-      <p class="sub">{{ ticket.titulo }}</p>
+    <div class="head__info">
+      <h2 class="head__code">{{ ticket.codigo }}</h2>
+      <p class="head__title">{{ ticket.titulo }}</p>
     </div>
-    <span class="badge" [ngClass]="'e-' + ticket.estado.replace(' ', '')">
+    <span class="badge" [ngClass]="estadoClass(ticket.estado)">
       {{ ticket.estado }}
     </span>
   </header>
 
-  <div class="grid">
+  <section class="grid">
     <div><b>Aplicativo:</b> {{ ticket.aplicativo }}</div>
     <div><b>Categoría:</b> {{ ticket.categoria }}</div>
     <div><b>Sede:</b> {{ ticket.sede }}</div>
     <div>
       <b>Prioridad:</b>
-      <span class="badge" [ngClass]="'p-' + ticket.prioridad">{{ ticket.prioridad }}</span>
+      <span class="badge" [ngClass]="prioridadClass(ticket.prioridad)">
+        {{ ticket.prioridad }}
+      </span>
     </div>
     <div><b>SLA:</b> {{ ticket.sla_horas }}h</div>
     <div><b>Creado por:</b> {{ ticket.creador }}</div>
@@ -26,48 +34,68 @@
     <div><b>Fecha apertura:</b> {{ ticket.fecha_apertura | date:'medium' }}</div>
     <div>
       <b>Fecha cierre:</b>
-      {{ ticket.fecha_cierre ? (ticket.fecha_cierre | date:'medium') : '—' }}
+      {{ ticket.fecha_cierre ? (ticket.fecha_cierre | date:'medium') : 'Sin cerrar' }}
     </div>
-  </div>
+  </section>
 
   <!-- Acciones solo para admin/analista -->
-  <div class="acciones" *ngIf="auth.puedeAtenderTickets()">
-    <label>
-      Cambiar estado
-      <select [(ngModel)]="nuevoEstado">
-        <option value="">— Selecciona —</option>
+  <section class="acciones" *ngIf="auth.puedeAtenderTickets()">
+    <label class="field">
+      <span class="field__label">Cambiar estado</span>
+      <select class="field__control" [(ngModel)]="nuevoEstado">
+        <option value="">Selecciona uno</option>
         <option *ngFor="let e of estados" [value]="e">{{ e }}</option>
       </select>
     </label>
 
-    <label>
-      Asignar analista
-      <select [(ngModel)]="nuevoAnalista">
-        <option [ngValue]="null">— Sin asignar —</option>
+    <label class="field">
+      <span class="field__label">Asignar analista</span>
+      <select class="field__control" [(ngModel)]="nuevoAnalista">
+        <option [ngValue]="null">Sin asignar</option>
         <option *ngFor="let a of analistas" [ngValue]="a.id">
           {{ a.nombre }} (Nivel {{ a.nivel }})
         </option>
       </select>
     </label>
 
-    <button (click)="guardarCambios()" [disabled]="guardando">
+    <button
+      type="button"
+      class="btn btn--primary acciones__btn"
+      (click)="guardarCambios()"
+      [disabled]="guardando">
       {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
     </button>
-  </div>
+  </section>
 
-  <p class="ok" *ngIf="okMsg"> {{ okMsg }}</p>
+  <p class="alert alert--ok" *ngIf="okMsg" role="status">{{ okMsg }}</p>
 
-  <h3>Historial</h3>
+  <h3 class="historial-title">Historial</h3>
   <ul class="historial">
-    <li *ngFor="let h of historial">
-      <span class="accion">{{ h.accion }}</span>
-      <span class="usuario">{{ h.usuario }}</span>
-      <span class="fecha">{{ h.created_at | date:'short' }}</span>
-      <p *ngIf="h.comentario" class="comentario">{{ h.comentario }}</p>
+    <li *ngFor="let h of historial" class="historial__item">
+      <div class="historial__row">
+        <span class="historial__accion">{{ h.accion }}</span>
+        <span class="historial__usuario">{{ h.usuario }}</span>
+        <span class="historial__fecha">{{ h.created_at | date:'short' }}</span>
+      </div>
+      <p *ngIf="h.comentario" class="historial__comentario">
+        {{ h.comentario }}
+      </p>
+    </li>
+    <li *ngIf="historial.length === 0" class="historial__empty">
+      Sin movimientos registrados.
     </li>
   </ul>
+
 </div>
 
 <ng-template #loading>
-  <p>Cargando...</p>
+  <div class="loading" role="status" aria-live="polite">
+    <svg class="loading__spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle class="loading__spinner-track" cx="12" cy="12" r="10"
+              stroke="currentColor" stroke-width="4"/>
+      <path class="loading__spinner-head" fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+    </svg>
+    <span>Cargando ticket...</span>
+  </div>
 </ng-template>

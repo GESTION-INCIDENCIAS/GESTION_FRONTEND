@@ -1,36 +1,34 @@
-<div class="fade-in">
+<div class="fade-in dashboard">
 
-  <!-- ========== MENSAJE DE ERROR ========== -->
-  <div *ngIf="errorMsg"
-       class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700 flex items-center gap-3">
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMsg" class="dashboard__error" role="alert">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-         viewBox="0 0 16 16" class="flex-shrink-0">
+         viewBox="0 0 16 16" class="dashboard__error-icon" aria-hidden="true">
       <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
       <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
     </svg>
-    <span class="flex-1">{{ errorMsg }}</span>
-    <button (click)="load(30)"
-            class="px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded font-semibold text-sm transition">
+    <span class="dashboard__error-text">{{ errorMsg }}</span>
+    <button type="button" (click)="reintentar()" class="dashboard__error-btn">
       Reintentar
     </button>
   </div>
 
-  <!-- ========== LOADING ========== -->
-  <div *ngIf="loading" class="flex items-center justify-center p-12 text-slate-500">
-    <svg class="animate-spin h-6 w-6 mr-3" viewBox="0 0 24 24" fill="none">
-      <circle class="opacity-25" cx="12" cy="12" r="10"
+  <!-- Loading -->
+  <div *ngIf="loading" class="dashboard__loading" role="status" aria-live="polite">
+    <svg class="dashboard__spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle class="dashboard__spinner-track" cx="12" cy="12" r="10"
               stroke="currentColor" stroke-width="4"/>
-      <path class="opacity-75" fill="currentColor"
+      <path class="dashboard__spinner-head" fill="currentColor"
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
     </svg>
-    <span class="text-base">Cargando indicadores...</span>
+    <span class="dashboard__loading-text">Cargando indicadores...</span>
   </div>
 
-  <!-- ========== CONTENIDO ========== -->
-  <div *ngIf="!loading">
+  <!-- Contenido -->
+  <div *ngIf="!loading" class="dashboard__content">
 
     <!-- KPIs -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <section class="dashboard__kpis" aria-label="Indicadores principales">
       <app-kpi-card
         title="Total Tickets"
         [value]="kpis.total"
@@ -55,27 +53,33 @@
         icon="ph-hourglass-high"
         theme="warning">
       </app-kpi-card>
-    </div>
+    </section>
 
     <!-- Gráficos -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-      <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-        <h3 class="text-base font-semibold text-slate-800 mb-4">Incidentes por Aplicativo</h3>
-        <div class="h-64 relative"><canvas id="chartApp"></canvas></div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-          <h3 class="text-base font-semibold text-slate-800 mb-4 text-center">Por Categoría</h3>
-          <div class="h-48 relative flex justify-center"><canvas id="chartCategory"></canvas></div>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
-          <h3 class="text-base font-semibold text-slate-800 mb-4 text-center">Por Sede</h3>
-          <div class="h-48 relative flex justify-center"><canvas id="chartLocation"></canvas></div>
+    <section class="dashboard__charts" aria-label="Gráficos estadísticos">
+      <div class="dashboard__card dashboard__card--wide">
+        <h3 class="dashboard__card-title">Incidentes por Aplicativo</h3>
+        <div class="dashboard__chart dashboard__chart--bar">
+          <canvas id="chartApp"></canvas>
         </div>
       </div>
-    </div>
+
+      <div class="dashboard__charts-side">
+        <div class="dashboard__card">
+          <h3 class="dashboard__card-title dashboard__card-title--center">Por Categoría</h3>
+          <div class="dashboard__chart dashboard__chart--doughnut">
+            <canvas id="chartCategory"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard__card">
+          <h3 class="dashboard__card-title dashboard__card-title--center">Por Sede</h3>
+          <div class="dashboard__chart dashboard__chart--pie">
+            <canvas id="chartLocation"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </div>
 </div>

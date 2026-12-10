@@ -1,1 +1,234 @@
-:host { display: block; }
+:host {
+  display: block;
+}
+
+.sla {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+/* ---------- Error ---------- */
+.sla__error {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  color: #b91c1c;
+  flex-wrap: wrap;
+}
+
+.sla__error-icon {
+  flex-shrink: 0;
+}
+
+.sla__error-text {
+  flex: 1 1 200px;
+  font-size: 0.875rem;
+}
+
+.sla__error-btn {
+  padding: 0.375rem 0.75rem;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.sla__error-btn:hover {
+  background-color: #b91c1c;
+}
+
+.sla__error-btn:focus-visible {
+  outline: 2px solid #dc2626;
+  outline-offset: 2px;
+}
+
+/* ---------- Loading ---------- */
+.sla__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: #64748b;
+}
+
+.sla__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  animation: sla-spin 1s linear infinite;
+}
+
+.sla__spinner-track {
+  opacity: 0.25;
+}
+
+.sla__spinner-head {
+  opacity: 0.75;
+}
+
+.sla__loading-text {
+  font-size: 1rem;
+}
+
+@keyframes sla-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Layout de tarjetas ---------- */
+.sla__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .sla__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 1.5rem;
+  }
+}
+
+/* ---------- Tarjetas ---------- */
+.sla__card {
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .sla__card {
+    padding: 1.5rem;
+  }
+}
+
+.sla__card-title {
+  margin: 0 0 1rem 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1e293b;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .sla__card-title {
+    font-size: 1rem;
+  }
+}
+
+/* ---------- Charts ---------- */
+.sla__chart-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sla__chart-wrapper--doughnut {
+  flex: 1 1 auto;
+  min-height: 15rem;
+}
+
+.sla__chart-wrapper--bar {
+  height: 16rem;
+}
+
+@media (min-width: 640px) {
+  .sla__chart-wrapper--bar {
+    height: 18rem;
+  }
+}
+
+.sla__chart-wrapper canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Texto centrado encima del doughnut */
+.sla__chart-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.sla__chart-percent {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .sla__chart-percent {
+    font-size: 2rem;
+  }
+}
+
+.sla__chart-caption {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+/* ---------- Leyenda ---------- */
+.sla__legend {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+.sla__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.sla__legend-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.sla__legend-item--success {
+  color: #10b981;
+}
+
+.sla__legend-item--success .sla__legend-dot {
+  background-color: #10b981;
+}
+
+.sla__legend-item--danger {
+  color: #ef4444;
+}
+
+.sla__legend-item--danger .sla__legend-dot {
+  background-color: #ef4444;
+}

@@ -1,11 +1,44 @@
-<div class="fade-in">
-  <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 mb-6">
-    <div class="flex justify-between items-center mb-4">
-      <h3 class="text-base font-semibold text-slate-800">Evolución y Tendencia de Tickets (Mensual)</h3>
-      <div class="text-sm font-medium text-slate-500 bg-slate-50 px-3 py-1 rounded-md border border-slate-200">
+<div class="fade-in evolution">
+
+  <!-- Error -->
+  <div *ngIf="errorMsg" class="evolution__error" role="alert">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+         viewBox="0 0 16 16" class="evolution__error-icon" aria-hidden="true">
+      <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+      <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0zM7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995z"/>
+    </svg>
+    <span class="evolution__error-text">{{ errorMsg }}</span>
+    <button type="button" class="evolution__error-btn" (click)="reintentar()">
+      Reintentar
+    </button>
+  </div>
+
+  <!-- Tarjeta principal -->
+  <div class="evolution__card">
+
+    <div class="evolution__head">
+      <h3 class="evolution__title">
+        Evolución y Tendencia de Tickets (Mensual)
+      </h3>
+      <div class="evolution__badge">
         Comparativa: últimos 2 años
       </div>
     </div>
-    <div class="h-80 relative"><canvas id="chartTrend"></canvas></div>
+
+    <div class="evolution__chart-wrapper">
+      <!-- Loading -->
+      <div *ngIf="cargando" class="evolution__loading" role="status" aria-live="polite">
+        <svg class="evolution__spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle class="evolution__spinner-track" cx="12" cy="12" r="10"
+                  stroke="currentColor" stroke-width="4"/>
+          <path class="evolution__spinner-head" fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+        </svg>
+        <span>Cargando evolución...</span>
+      </div>
+
+      <canvas #chartTrend [class.evolution__canvas--hidden]="cargando"></canvas>
+    </div>
+
   </div>
 </div>

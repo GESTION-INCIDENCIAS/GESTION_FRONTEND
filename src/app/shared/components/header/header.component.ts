@@ -14,7 +14,7 @@ export class HeaderComponent {
 
   period = '30';
 
-  emitApply() {
+  emitApply(): void {
     this.apply.emit(Number(this.period));
   }
 }

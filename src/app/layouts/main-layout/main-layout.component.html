@@ -1,31 +1,48 @@
-<div class="bg-corporate-100 text-slate-800 font-sans h-screen flex overflow-hidden antialiased">
-  <app-sidebar></app-sidebar>
+<div class="layout">
 
-  <main class="flex-1 flex flex-col min-w-0 overflow-hidden relative">
-    <app-header [title]="pageTitle"></app-header>   <!-- 👈 INPUT -->
+  <!-- Overlay para móvil -->
+  <div
+    class="layout__overlay"
+    *ngIf="sidebarOpen"
+    (click)="closeSidebar()"
+    aria-hidden="true">
+  </div>
 
-    <div class="flex-1 overflow-y-auto p-6 md:p-8 bg-corporate-100 relative pb-24">
-      <router-outlet />
+  <!-- Sidebar -->
+  <aside
+    class="layout__sidebar"
+    [class.layout__sidebar--open]="sidebarOpen"
+    aria-label="Menú lateral">
+    <app-sidebar></app-sidebar>
+  </aside>
+
+  <!-- Columna principal -->
+  <div class="layout__main">
+
+    <!-- Barra superior con botón hamburguesa -->
+    <div class="layout__topbar">
+      <button
+        type="button"
+        class="layout__menu-btn"
+        (click)="toggleSidebar()"
+        aria-label="Abrir menú"
+        [attr.aria-expanded]="sidebarOpen">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+
+      <app-header [title]="pageTitle"></app-header>
     </div>
 
-    <footer class="absolute bottom-0 w-full bg-white border-t border-slate-200 py-3 px-6 z-10 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
-      <div class="flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
-        <div class="flex items-center gap-4">
-          <span class="flex items-center gap-1 font-medium text-slate-700">
-            <i class="ph ph-clock-counter-clockwise text-brand-primary"></i>
-            Última actualización:
-            <span class="font-normal text-slate-500">{{ lastUpdate | date:'medium' }}</span>
-          </span>
-          <span class="hidden sm:inline-block w-px h-4 bg-slate-300"></span>
-          <span class="flex items-center gap-1">
-            <i class="ph ph-database"></i> Fuente: Sistema de Tickets (ITSM)
-          </span>
-        </div>
-        <div class="flex items-center gap-1 text-amber-600 bg-amber-50 px-2 py-1 rounded border border-amber-200">
-          <i class="ph ph-warning-circle"></i>
-          Limitación: Datos de Nivel 3 consolidados genéricamente.
-        </div>
-      </div>
-    </footer>
-  </main>
+    <!-- Contenido con scroll propio -->
+    <main class="layout__content" role="main">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
 </div>

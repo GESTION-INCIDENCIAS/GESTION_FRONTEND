@@ -1,1 +1,372 @@
-:host { display: block; }
+:host {
+  display: block;
+}
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 100%;
+}
+
+/* ---------- Volver ---------- */
+.back {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.875rem;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.back:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.back:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* ---------- Encabezado ---------- */
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 640px) {
+  .head {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.head__info {
+  min-width: 0;
+}
+
+.head__code {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: break-all;
+}
+
+@media (min-width: 640px) {
+  .head__code {
+    font-size: 1.25rem;
+  }
+}
+
+.head__title {
+  margin: 0.25rem 0 0 0;
+  font-size: 0.9375rem;
+  color: #475569;
+  line-height: 1.4;
+}
+
+/* ---------- Grid de datos ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 1.5rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  font-size: 0.875rem;
+  color: #1e293b;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.grid b {
+  font-weight: 600;
+  color: #334155;
+  margin-right: 0.25rem;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  background-color: #e2e8f0;
+  color: #334155;
+}
+
+/* Estados */
+.badge--abierto {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.badge--enproceso {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--resuelto {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.badge--cerrado {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+
+.badge--cancelado {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+/* Prioridades */
+.badge--alta,
+.badge--critica {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.badge--media {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge--baja {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+/* ---------- Acciones ---------- */
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 640px) {
+  .acciones {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.field__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field__control {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  font-size: 0.875rem;
+  color: #1e293b;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__control:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.acciones__btn {
+  flex: 0 0 auto;
+}
+
+/* ---------- Botón base ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ---------- Alertas ---------- */
+.alert {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.alert--ok {
+  background-color: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.alert--error {
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* ---------- Historial ---------- */
+.historial-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.historial {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.historial__item {
+  padding: 0.875rem 1rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.historial__item:first-child {
+  border-top: none;
+}
+
+.historial__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+
+.historial__accion {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.historial__usuario {
+  color: #2563eb;
+}
+
+.historial__fecha {
+  color: #64748b;
+  font-size: 0.8125rem;
+  margin-left: auto;
+}
+
+.historial__comentario {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.8125rem;
+  color: #475569;
+  background-color: #f8fafc;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  border-left: 3px solid #cbd5e1;
+}
+
+.historial__empty {
+  padding: 1rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+/* ---------- Loading ---------- */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 1rem;
+  color: #64748b;
+}
+
+.loading__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  animation: spinner 1s linear infinite;
+}
+
+.loading__spinner-track {
+  opacity: 0.25;
+}
+
+.loading__spinner-head {
+  opacity: 0.75;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,6 +1,11 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { SidebarComponent } from '../../shared/components/sidebar/sidebar.component';
 import { HeaderComponent } from '../../shared/components/header/header.component';
@@ -12,38 +17,50 @@ import { HeaderComponent } from '../../shared/components/header/header.component
   templateUrl: './main-layout.component.html',
   styleUrl: './main-layout.component.scss',
 })
-export class MainLayoutComponent implements OnDestroy {
-  lastUpdate = new Date();
+export class MainLayoutComponent implements OnInit, OnDestroy {
   pageTitle = 'Indicadores Generales y Análisis';
+  sidebarOpen = false;
 
   private sub?: Subscription;
 
-  constructor(private router: Router, private route: ActivatedRoute) {
-    // Título inicial
+  constructor(
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {}
+
+  ngOnInit(): void {
     this.updateTitle(this.router.url);
 
-    // Escuchar cambios de ruta
     this.sub = this.router.events
-      .pipe(filter(e => e instanceof NavigationEnd))
-      .subscribe((e: any) => {
+      .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
+      .subscribe((e) => {
         this.updateTitle(e.urlAfterRedirects);
+        this.sidebarOpen = false;
       });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.sub?.unsubscribe();
   }
 
-  private updateTitle(url: string) {
+  toggleSidebar(): void {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
+
+  closeSidebar(): void {
+    this.sidebarOpen = false;
+  }
+
+  private updateTitle(url: string): void {
     const path = url.split('?')[0].split('#')[0];
 
     const titles: Record<string, string> = {
-      '/dashboard':     'Indicadores Generales y Análisis',
-      '/tickets':       'Bandeja de Tickets',
+      '/dashboard': 'Indicadores Generales y Análisis',
+      '/tickets': 'Bandeja de Tickets',
       '/tickets/nuevo': 'Nuevo Ticket',
-      '/sla':           'Monitoreo SLA y Tiempos de Atención',
-      '/evolution':     'Evolución Mensual',
-      '/usuarios':      'Gestión de Usuarios',
+      '/sla': 'Monitoreo SLA y Tiempos de Atención',
+      '/evolution': 'Evolución Mensual',
+      '/usuarios': 'Gestión de Usuarios',
     };
 
     if (titles[path]) {

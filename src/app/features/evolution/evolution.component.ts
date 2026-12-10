@@ -1,13 +1,50 @@
-import { Component, OnInit, OnDestroy, ChangeDetectorRef, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectorRef,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Chart, registerables } from 'chart.js';
+import {
+  Chart,
+  LineController,
+  LineElement,
+  PointElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+} from 'chart.js';
 import { SlaService } from '../../core/services/sla.service';
-import { catchError, of } from 'rxjs';
+import { catchError, of, Subscription } from 'rxjs';
 
-Chart.register(...registerables);
+Chart.register(
+  LineController,
+  LineElement,
+  PointElement,
+  CategoryScale,
+  LinearScale,
+  Tooltip,
+  Legend,
+);
+
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.color = '#64748b';
 Chart.defaults.scale.grid.color = '#f1f5f9';
+
+interface EvolucionData {
+  labels: string[];
+  datasets: Array<{
+    label: string;
+    data: number[];
+    borderColor?: string;
+    backgroundColor?: string;
+    tension?: number;
+    fill?: boolean;
+  }>;
+}
 
 @Component({
   selector: 'app-evolution',
@@ -17,65 +54,102 @@ Chart.defaults.scale.grid.color = '#f1f5f9';
   styleUrl: './evolution.component.scss',
 })
 export class EvolutionComponent implements OnInit, OnDestroy {
-  private chart?: Chart;
+  @ViewChild('chartTrend', { static: false })
+  private chartTrendRef?: ElementRef<HTMLCanvasElement>;
+
   errorMsg = '';
+  cargando = true;
+
+  private chart?: Chart;
+  private subs = new Subscription();
 
   constructor(
     private svc: SlaService,
     private cdr: ChangeDetectorRef,
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.load();
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
+    this.subs.unsubscribe();
     this.chart?.destroy();
     this.chart = undefined;
   }
 
-  load() {
-    this.svc.evolucion().pipe(
-      catchError((err) => {
-        console.error('/sla/evolucion fallo:', err.status, err.message);
-        this.errorMsg = 'Error cargando la evolucion';
-        this.cdr.detectChanges();
-        return of(null);
-      })
-    ).subscribe((data) => {
-      if (!data) return;
+  load(): void {
+    this.errorMsg = '';
+    this.cargando = true;
+    this.chart?.destroy();
+    this.chart = undefined;
+    this.cdr.detectChanges();
 
-      console.log('EVOLUCION RECIBIDA:', data);
+    const sub = this.svc
+      .evolucion()
+      .pipe(
+        catchError((err) => {
+          console.error('/sla/evolucion fallo:', err?.status, err?.message);
+          this.errorMsg = 'Error cargando la evolución';
+          return of<EvolucionData | null>(null);
+        }),
+      )
+      .subscribe({
+        next: (data) => {
+          this.cargando = false;
 
-      // Esperar a que el canvas exista en el DOM
-      setTimeout(() => {
-        const canvas = document.getElementById('chartTrend') as HTMLCanvasElement | null;
-        if (!canvas) {
-          console.error('canvas #chartTrend no existe en el DOM');
-          return;
-        }
+          if (!data) {
+            this.cdr.detectChanges();
+            return;
+          }
 
-        // Destruir el chart anterior si existe (evita "Canvas is already in use")
-        this.chart?.destroy();
+          this.cdr.detectChanges();
 
-        this.chart = new Chart(canvas, {
-          type: 'line',
-          data: data as any,
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { position: 'top', align: 'end' },
-              tooltip: { backgroundColor: 'rgba(15,23,42,0.9)' },
-            },
-            scales: {
-              y: { beginAtZero: true, border: { display: false } },
-              x: { border: { display: false }, grid: { display: false } },
-            },
-          },
-        });
-      }, 100);
+          // Esperar a que el canvas exista realmente en el DOM
+          requestAnimationFrame(() => {
+            this.renderChart(data);
+          });
+        },
+        error: (err) => {
+          console.error('Evolución subscribe error:', err);
+          this.errorMsg = 'Error cargando la evolución';
+          this.cargando = false;
+          this.cdr.detectChanges();
+        },
+      });
+
+    this.subs.add(sub);
+  }
+
+  reintentar(): void {
+    this.load();
+  }
+
+  private renderChart(data: EvolucionData): void {
+    const canvas = this.chartTrendRef?.nativeElement;
+    if (!canvas) {
+      console.error('canvas #chartTrend no existe en el DOM');
+      return;
+    }
+
+    this.chart?.destroy();
+
+    this.chart = new Chart(canvas, {
+      type: 'line',
+      data: data as unknown as Chart['data'],
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', align: 'end' },
+          tooltip: { backgroundColor: 'rgba(15, 23, 42, 0.9)' },
+        },
+        scales: {
+          y: { beginAtZero: true, border: { display: false } },
+          x: { border: { display: false }, grid: { display: false } },
+        },
+      },
     });
   }
 }
